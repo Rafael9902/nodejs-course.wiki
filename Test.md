@@ -194,3 +194,115 @@ Resumen:
 - Scope de bloque: Las variables declaradas con let o const están disponibles solo dentro de bloques.
 - Hoisting: JavaScript "eleva" las declaraciones de variables y funciones al inicio de su scope.
 - Closures: Funciones que "recuerdan" el scope en el que fueron creadas.
+
+### var vs let vs const
+En JavaScript, var, let, y const son palabras clave para declarar variables, pero se comportan de manera diferente en cuanto a scope, hoisting, y reasignación. A continuación, te explico las diferencias entre ellas, así como su relación con el hoisting (elevación) y el hoisting de funciones.
+
+### Var
+- Scope: var tiene scope de función. Si se declara dentro de una función, la variable solo será accesible dentro de esa función. Si se declara fuera de cualquier función, se convierte en una variable global. No respeta el scope de bloque.
+
+```javascript
+if (true) {
+  var x = 10;
+}
+console.log(x); // 10, x está accesible fuera del bloque
+```
+
+- Reasignación
+Las variables declaradas con var pueden ser reasignadas.
+```javascript
+var a = 5;
+a = 10; // OK
+
+```
+
+- Hoisting: Las variables declaradas con var son elevadas (hoisted) al inicio de su contexto de ejecución (ya sea el contexto global o de función). Sin embargo, su valor es undefined hasta que se llega a la línea donde se les asigna un valor.
+
+```javascript
+console.log(b); // undefined, porque var b está "elevada" pero no tiene valor
+var b = 5;
+
+```
+
+### let
+
+- Scope: let tiene scope de bloque. Esto significa que las variables declaradas con let solo son accesibles dentro del bloque en el que fueron declaradas.
+
+```javascript
+if (true) {
+  let y = 10;
+}
+console.log(y); // Error: y no está definida fuera del bloque
+```
+- Reasignación: Las variables declaradas con let pueden ser reasignadas, al igual que var.
+
+```javascript
+let c = 5;
+c = 10; // OK
+
+```
+
+- Hoisting: Las variables declaradas con let también son "elevadas" (hoisted), pero a diferencia de var, no pueden ser accedidas antes de su declaración. Esto genera un error de referencia si intentas usar la variable antes de que se haya declarado. Este comportamiento es conocido como la Zona Temporal Muerta (TDZ).
+
+```javascript
+console.log(d); // Error: no se puede acceder a 'd' antes de su inicialización
+let d = 5;
+
+### Const
+- Scope: const tiene scope de bloque, igual que let. Las variables declaradas con const solo son accesibles dentro del bloque en el que se declararon.
+
+```javascript
+if (true) {
+  const e = 10;
+}
+console.log(e); // Error: e no está definida fuera del bloque
+```
+- Reasignación: A diferencia de var y let, las variables declaradas con const no pueden ser reasignadas. Una vez que se les asigna un valor, ese valor no puede cambiar. Sin embargo, si la variable const es un objeto o un arreglo, sus propiedades o elementos sí pueden ser modificados.
+
+```javascript
+const f = 5;
+f = 10; // Error: no se puede reasignar una variable const
+
+const arr = [1, 2, 3];
+arr.push(4); // Esto es válido, porque estamos modificando el contenido del array, no reasignando
+console.log(arr); // [1, 2, 3, 4]
+```
+- Hoisting: Las variables declaradas con const también son "elevadas" (hoisted) al inicio del bloque, pero al igual que let, no se pueden usar antes de ser declaradas. Si intentas acceder a la variable antes de su declaración, obtendrás un error de referencia.
+
+```javascript
+console.log(g); // Error: no se puede acceder a 'g' antes de su inicialización
+const g = 5;
+```
+
+### Hosting de funciones
+En JavaScript, las declaraciones de funciones también son elevadas (hoisted) al inicio de su scope. Esto significa que puedes llamar a una función antes de que se declare en el código. Sin embargo, esto solo funciona con las declaraciones de funciones y no con las expresiones de funciones.
+
+Declaración de función (hoisting válido):
+```javascript
+saludar(); // Funciona porque la declaración de la función es "elevada"
+
+function saludar() {
+  console.log("Hola");
+}
+```
+
+```javascript
+despedir(); // Error: no se puede acceder a 'despedir' antes de su inicialización
+
+const despedir = function() {
+  console.log("Adiós");
+};
+
+```
+
+| Característica  | `var`                          | `let`                         | `const`                       |
+|-----------------|--------------------------------|-------------------------------|-------------------------------|
+| **Scope**       | Función                        | Bloque                        | Bloque                        |
+| **Reasignación**| Sí                             | Sí                            | No                            |
+| **Hoisting**    | Sí, con valor `undefined`      | Sí, pero no accesible hasta la inicialización (TDZ) | Sí, pero no accesible hasta la inicialización (TDZ) |
+| **Hoisting Funciones** | Las declaraciones de funciones son elevadas y pueden ser invocadas antes de ser definidas | Las expresiones de funciones no se elevan y no se pueden usar antes de ser definidas |
+
+
+
+
+
