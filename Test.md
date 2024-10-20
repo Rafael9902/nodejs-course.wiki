@@ -84,7 +84,7 @@ console.log(null == undefined); // true, son considerados "iguales" en la compar
 ```
 
 
-##### Scope
+#### Scope
 
 El scope (ámbito o alcance) en JavaScript se refiere al contexto en el cual las variables, funciones y objetos son accesibles. JavaScript tiene tres tipos principales de scope: global, de función y de bloque.
 
