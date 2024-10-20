@@ -53,3 +53,21 @@ const sym3 = Symbol("foo");
 
 console.log(typeof sym1)
 ```
+
+
+### Comparaciones estrictas
+En JavaScript existen 2 tipos de comparaciones, la estricta y la no estricta
+
+
+##### Estricta(=== y !==)
+La comparación estricta verifica si los valores y los tipos de datos de las variables son exactamente los mismos. No realiza ningún tipo de conversión de tipos (coerción). Esto significa que tanto el tipo de los operandos como su valor deben ser iguales para que la comparación sea verdadera.
+
+===: Comparación estricta de igualdad.
+!==: Comparación estricta de desigualdad.
+
+#### No estricta(== y !=)
+Para comparación no estricta, JavaScript convierte (hace coerción) los tipos de datos si es necesario antes de hacer la comparación. A veces puede producir resultados inesperados debido a la conversión de tipos.
+
+==: Comparación no estricta de igualdad.
+!=: Comparación no estricta de desigualdad.
+
