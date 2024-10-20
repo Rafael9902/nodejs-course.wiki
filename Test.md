@@ -93,8 +93,8 @@ Las variables declaradas en el scope global son accesibles desde cualquier lugar
 
 Variables globales: Declaradas fuera de cualquier función o bloque de código.
 Ejemplo:
-javascript
-Copy code
+
+```javascript
 let nombre = "Juan"; // Variable global
 
 function saludar() {
@@ -102,71 +102,79 @@ function saludar() {
 }
 
 saludar(); // "Juan"
+```
 Las variables globales pueden ser accidentales si se omite la palabra clave let, const o var (lo cual es una mala práctica):
 
-javascript
-Copy code
+
+```javascript
 function ejemplo() {
   apellido = "Pérez"; // Variable global accidental (evitar)
 }
 
 ejemplo();
 console.log(apellido); // "Pérez"
+```
+
 2. Scope de Función (o Local)
 El scope de función se refiere a las variables declaradas dentro de una función. Estas variables solo son accesibles dentro de esa función y no pueden ser usadas fuera de ella.
 
 Variables locales: Declaradas dentro de una función usando let, const, o var.
 Ejemplo:
-javascript
-Copy code
+```javascript
 function ejemplo() {
   let mensaje = "Hola"; // Variable local
   console.log(mensaje); // "Hola"
 }
 
 console.log(mensaje); // Error: mensaje no está definido fuera de la función
+```
+
 3. Scope de Bloque
 El scope de bloque se refiere a variables declaradas dentro de bloques de código (definidos por {}). Estas variables solo están disponibles dentro de ese bloque si se utilizan let o const. Las variables declaradas con var no respetan el scope de bloque y se "elevarán" (hoisting) al scope de la función o al global.
 
 Variables de bloque: Declaradas dentro de bloques como if, for, while, etc., usando let o const.
 Ejemplo:
-javascript
-Copy code
+```javascript
 if (true) {
   let x = 10;
   console.log(x); // 10, dentro del bloque
 }
 
 console.log(x); // Error: x no está definida fuera del bloque
+```
+
 Con var, la variable se elevaría al contexto superior (scope de función o global):
 
-javascript
-Copy code
+```javascript
 if (true) {
   var y = 20;
   console.log(y); // 20
 }
 
 console.log(y); // 20, con var, y está disponible fuera del bloque
+```
+
 4. Hoisting
 JavaScript eleva (hoists) las declaraciones de variables y funciones al inicio de su scope, pero solo las declaraciones, no las asignaciones de valor. Esto aplica principalmente a variables declaradas con var y funciones.
 
 Ejemplo de hoisting con var:
-javascript
-Copy code
+```javascript
 console.log(a); // undefined, porque a está "elevada" (hoisted), pero no tiene valor
 var a = 5;
+```
+
 Ejemplo sin hoisting (con let o const):
-javascript
-Copy code
+
+```javascript
 console.log(b); // Error: b no está definida (no hay hoisting con let o const)
 let b = 10;
+```
+
 5. Closures
 Un closure en JavaScript es una función que "recuerda" el scope en el que fue creada, incluso después de que ese scope haya terminado. Esto permite que una función interna acceda a las variables de una función externa, incluso después de que la función externa haya finalizado.
 
 Ejemplo de closure:
-javascript
-Copy code
+```javascript
 function crearContador() {
   let contador = 0;
   return function() {
@@ -178,9 +186,11 @@ function crearContador() {
 const miContador = crearContador();
 miContador(); // 1
 miContador(); // 2
+```
+
 Resumen:
-Scope global: Las variables son accesibles en cualquier parte del programa.
-Scope de función: Las variables son accesibles solo dentro de la función.
-Scope de bloque: Las variables declaradas con let o const están disponibles solo dentro de bloques.
-Hoisting: JavaScript "eleva" las declaraciones de variables y funciones al inicio de su scope.
-Closures: Funciones que "recuerdan" el scope en el que fueron creadas.
+- Scope global: Las variables son accesibles en cualquier parte del programa.
+- Scope de función: Las variables son accesibles solo dentro de la función.
+- Scope de bloque: Las variables declaradas con let o const están disponibles solo dentro de bloques.
+- Hoisting: JavaScript "eleva" las declaraciones de variables y funciones al inicio de su scope.
+- Closures: Funciones que "recuerdan" el scope en el que fueron creadas.
