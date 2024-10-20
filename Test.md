@@ -303,6 +303,30 @@ const despedir = function() {
 | **Hoisting Funciones** | Las declaraciones de funciones son elevadas y pueden ser invocadas antes de ser definidas | Las expresiones de funciones no se elevan y no se pueden usar antes de ser definidas |
 
 
+### Context
+En JavaScript, el valor de this está determinado por el contexto de ejecución en el que se encuentra. El contexto puede cambiar dependiendo de cómo se llame una función. Aquí te explico cómo funciona this en diferentes contextos:
+
+1. En el contexto global
+En el contexto global, fuera de cualquier función, el valor de this es el objeto global. En un entorno de navegador, esto es window, mientras que en Node.js es global.
+
+```javascript
+console.log(this); // En el navegador, `this` es el objeto `window`
+```
+
+2. En el contexto de un objeto (método de un objeto)
+Cuando this se usa dentro de un método de un objeto, su valor es el objeto al cual pertenece el método.
+
+```javascript
+const persona = {
+  nombre: "Juan",
+  saludar: function() {
+    console.log(`Hola, soy ${this.nombre}`);
+  }
+};
+
+persona.saludar(); // "Hola, soy Juan" (this se refiere al objeto `persona`)
+
+```
 
 
 
