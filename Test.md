@@ -71,3 +71,14 @@ Para comparación no estricta, JavaScript convierte (hace coerción) los tipos d
 ==: Comparación no estricta de igualdad.
 !=: Comparación no estricta de desigualdad.
 
+```javascript
+console.log(2 == 2)
+console.log(2 == '2')
+
+console.log(2 === 2)
+console.log(2 === '2')
+
+console.log(true == 1);     // true, true es convertido a 1
+console.log(false == 0);    // true, false es convertido a 0
+console.log(null == undefined); // true, son considerados "iguales" en la comparación no estricta
+```
