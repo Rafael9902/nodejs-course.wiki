@@ -328,5 +328,31 @@ persona.saludar(); // "Hola, soy Juan" (this se refiere al objeto `persona`)
 
 ```
 
+### Arrow Function
+En ECMAScript (JavaScript), tanto las funciones normales como las arrow functions permiten definir funciones, pero tienen diferencias clave en su comportamiento y uso:
 
+this y contexto de ejecución
+Función normal: En las funciones normales, el valor de this depende de cómo se llama a la función. this puede referirse al objeto que invoca la función, lo que significa que el contexto puede cambiar dependiendo de la invocación.
+
+```javascript
+function ejemplo() {
+  console.log(this);
+}
+
+const obj = { ejemplo };
+obj.ejemplo(); // Aquí `this` es `obj`
+ejemplo();     // Aquí `this` es el contexto global (o `undefined` en strict mode)
+```
+
+
+Arrow function: Las arrow functions no tienen su propio this. Capturan el this del contexto en el que se definen. Esto significa que el valor de this dentro de una arrow function es el mismo que fuera de ella.
+
+```javascript
+const obj = {
+  ejemplo: () => {
+    console.log(this);
+  }
+};
+obj.ejemplo(); // `this` se refiere al contexto donde se definió la función, no al objeto `obj`
+```
 
