@@ -359,3 +359,36 @@ this: Las funciones normales tienen un this dinámico, mientras que las arrow fu
 Constructores: Las funciones normales pueden ser usadas como constructores con new, pero las arrow functions no.
 arguments: Las funciones normales tienen el objeto arguments, pero las arrow functions no.
 Hoisting: Las funciones normales son hoisted, las arrow functions no.
+
+
+### Closure
+
+En JavaScript, un closure (o clausura) es una función que recuerda el entorno en el que fue creada, incluso después de que ese entorno haya dejado de existir. En otras palabras, un closure es cuando una función tiene acceso a las variables de su ámbito exterior, incluso después de que la función exterior haya terminado su ejecución.
+¿Cómo funciona un closure?
+Cuando una función se define dentro de otra función, la función interna puede acceder a:
+
+Las variables definidas dentro de sí misma.
+Las variables de la función exterior (su entorno).
+Las variables globales.
+
+Esto es lo que se conoce como alcance léxico (lexical scoping), y es lo que permite que las funciones internas "recuerden" el contexto en el que fueron creadas, creando un closure.
+
+#### Ejemplo
+
+```javascript
+function exterior() {
+  let contador = 0; // Variable de la función exterior
+
+  function interior() {
+    contador++; // La función interior puede acceder a la variable de la función exterior
+    console.log(contador);
+  }
+
+  return interior;
+}
+
+const contadorClosure = exterior();
+contadorClosure(); // 1
+contadorClosure(); // 2
+contadorClosure(); // 3
+```
