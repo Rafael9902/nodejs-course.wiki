@@ -392,3 +392,89 @@ contadorClosure(); // 1
 contadorClosure(); // 2
 contadorClosure(); // 3
 ```
+
+
+### Asincronicidad
+La asincronicidad en JavaScript es una característica fundamental que permite que ciertas operaciones, como la lectura de archivos, consultas a una base de datos o peticiones a APIs, se ejecuten de manera no bloqueante. Esto significa que el código puede continuar ejecutándose mientras estas operaciones tardan en completarse, en lugar de detener la ejecución de todo el programa hasta que terminen.
+
+¿Por qué es importante la asincronía?
+JavaScript es un lenguaje single-threaded, es decir, ejecuta una sola operación a la vez. Si una operación es lenta, como una solicitud HTTP o una lectura de archivo, el resto del programa quedaría bloqueado si no fuera asincrónico. La asincronía permite que JavaScript maneje estas operaciones de forma más eficiente sin bloquear el flujo del programa.
+
+¿Por qué es importante la asincronía?
+JavaScript es un lenguaje single-threaded, es decir, ejecuta una sola operación a la vez. Si una operación es lenta, como una solicitud HTTP o una lectura de archivo, el resto del programa quedaría bloqueado si no fuera asincrónico. La asincronía permite que JavaScript maneje estas operaciones de forma más eficiente sin bloquear el flujo del programa.
+
+
+¿Cómo funciona la asincronía en JavaScript?
+JavaScript utiliza un modelo basado en el event loop (bucle de eventos) para manejar la asincronía. Cuando se encuentra con una operación asincrónica, la coloca en una cola de tareas o de microtareas (dependiendo del tipo de operación) y continúa ejecutando el resto del código. Una vez que el call stack (pila de llamadas) está vacío, el event loop toma las tareas de la cola y las ejecuta una a una.
+
+Principales mecanismos de asincronía:
+Callbacks: Los callbacks fueron la primera forma de manejar la asincronía en JavaScript. Un callback es una función que se pasa como argumento a otra función, y se ejecuta cuando la operación asincrónica termina.
+
+```javascript
+console.log('Inicia');
+
+setTimeout(() => {
+  console.log('Esta es una operación asincrónica');
+}, 1000);
+
+console.log('Termina');
+```
+
+Promesas: Las promesas son una evolución de los callbacks que proporcionan una forma más estructurada de manejar la asincronía. Una promesa representa un valor que puede estar disponible ahora, en el futuro o nunca. Puede estar en uno de tres estados:
+
+Pendiente: la promesa aún no ha sido resuelta o rechazada.
+Resuelta (fulfilled): la operación asincrónica se completó con éxito.
+Rechazada (rejected): la operación asincrónica falló.
+
+```javascript
+const promesa = new Promise((resolve, reject) => {
+  setTimeout(() => {
+    const exito = true;
+
+    if (exito) {
+      resolve('Operación exitosa');
+    } else {
+      reject('Error en la operación');
+    }
+  }, 1000);
+});
+
+promesa
+  .then(resultado => {
+    console.log(resultado); // "Operación exitosa"
+  })
+  .catch(error => {
+    console.error(error);
+  });
+```
+
+async/await: Introducido en ECMAScript 2017, async/await es una sintaxis más clara y concisa para trabajar con promesas. Permite escribir código asincrónico de manera que se vea y se comporte como código sincrónico, lo que lo hace más fácil de leer y mantener.
+
+async convierte una función en asincrónica y siempre retorna una promesa.
+await espera a que una promesa se resuelva o se rechace antes de continuar con la ejecución del código.
+
+```javascript
+async function obtenerDatos() {
+  try {
+    const respuesta = await fetch('https://api.example.com/datos');
+    const datos = await respuesta.json();
+    console.log(datos);
+  } catch (error) {
+    console.error('Error:', error);
+  }
+}
+
+obtenerDatos();
+```
+
+
+### Event Loop
+El event loop es lo que permite que JavaScript gestione tareas asincrónicas y garantice que el código asincrónico se ejecute en el momento adecuado, sin interrumpir el flujo principal de ejecución.
+
+Call Stack (Pila de llamadas): La pila de llamadas contiene las funciones que están en proceso de ejecución. JavaScript ejecuta una función tras otra, empujando (push) funciones en la pila y sacándolas (pop) cuando terminan.
+
+Callback Queue (Cola de callbacks): Las operaciones asincrónicas (como las de setTimeout, eventos del DOM, o fetch) se colocan en la cola de callbacks una vez que completan su tarea, esperando a que la pila de llamadas esté vacía para ser procesadas.
+
+Event Loop (Bucle de eventos): El event loop es un ciclo que sigue revisando si la pila de llamadas está vacía. Si lo está, toma la primera tarea de la cola de callbacks y la empuja en la pila de llamadas para ser ejecutada.
+
+Microtask Queue (Cola de microtareas): Las promesas resueltas se colocan en una cola de microtareas. Esta cola tiene prioridad sobre la cola de callbacks, lo que significa que las microtareas se procesan antes que las tareas en la cola de callbacks.
