@@ -355,4 +355,7 @@ const obj = {
 };
 obj.ejemplo(); // `this` se refiere al contexto donde se definió la función, no al objeto `obj`
 ```
-
+this: Las funciones normales tienen un this dinámico, mientras que las arrow functions heredan el this del contexto donde se definen.
+Constructores: Las funciones normales pueden ser usadas como constructores con new, pero las arrow functions no.
+arguments: Las funciones normales tienen el objeto arguments, pero las arrow functions no.
+Hoisting: Las funciones normales son hoisted, las arrow functions no.
