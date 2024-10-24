@@ -34,3 +34,106 @@ En algunos casos, el pipeline puede incluir un paso para desplegar la aplicació
 Notificación:
 
 Una vez que todos los pasos se han completado, el pipeline envía notificaciones sobre el resultado (exitoso o fallido) a los desarrolladores o equipos involucrados (usando herramientas como Slack, correo electrónico o mediante el propio sistema de CI).
+
+Commit/Pull Request
+        |
+  1. Checkout del código
+        |
+  2. Instalación de dependencias
+        |
+  3. Compilación del proyecto (si aplica)
+        |
+  4. Ejecución de pruebas
+        |
+  5. Análisis estático de código (opcional)
+        |
+  6. Empaquetado y generación de artefactos
+        |
+  7. Despliegue en un entorno de pruebas (opcional)
+        |
+  8. Notificación del estado
+
+En el contexto de los pipelines de CI/CD, un job es una tarea o un conjunto de instrucciones que se deben ejecutar como parte del proceso de integración y despliegue. Un pipeline está compuesto por múltiples stages (etapas), y dentro de cada etapa, se pueden definir uno o varios jobs. Cada job ejecuta un conjunto específico de acciones que son necesarias para validar, construir, probar o desplegar el código.
+
+¿Qué es un job en un pipeline?
+Un job es una unidad de trabajo que realiza una tarea específica dentro del pipeline. Puede incluir comandos, scripts, o secuencias de pasos que se ejecutan en un entorno controlado (por ejemplo, en un contenedor, una máquina virtual o un agente dedicado). La ejecución de un job suele ser independiente de otros jobs dentro del mismo pipeline, aunque puede depender de la finalización exitosa de otros jobs.
+
+Características de los jobs:
+Aislamiento:
+
+Los jobs generalmente se ejecutan en entornos aislados, como contenedores Docker o máquinas virtuales, lo que asegura que no haya conflictos con otras ejecuciones de jobs.
+Esto permite que los jobs no interfieran entre sí, garantizando consistencia en cada ejecución.
+Paralelismo:
+
+Dependiendo de la configuración del pipeline, los jobs pueden ejecutarse en paralelo si no hay dependencias entre ellos, lo que reduce el tiempo total de ejecución del pipeline.
+Por ejemplo, mientras un job está compilando el código, otro puede estar ejecutando análisis estático.
+Dependencias:
+
+Algunos jobs pueden depender de la finalización de otros. Por ejemplo, un job de despliegue solo se ejecutará si los jobs de compilación y pruebas han finalizado con éxito.
+Los jobs se pueden encadenar para que se ejecuten en orden, asegurando que no se ejecuten acciones hasta que otras se hayan completado.
+Ejemplos de jobs en un pipeline
+Imaginemos un pipeline de CI/CD típico con varios jobs:
+
+Job de instalación de dependencias:
+
+Nombre del job: install_dependencies
+Descripción: Instalar todas las dependencias del proyecto necesarias para compilar y ejecutar pruebas.
+Comando: npm install o pip install -r requirements.txt
+Job de compilación:
+
+Nombre del job: build
+Descripción: Compilar el código fuente del proyecto para generar los artefactos necesarios.
+Comando: npm run build o mvn package
+Job de pruebas unitarias:
+
+Nombre del job: unit_tests
+Descripción: Ejecutar todas las pruebas unitarias para verificar que la lógica del código funciona correctamente.
+Comando: npm test o pytest
+Job de análisis estático:
+
+Nombre del job: static_analysis
+Descripción: Ejecutar herramientas de análisis estático para verificar la calidad y seguridad del código.
+Comando: eslint . o pylint my_project/
+Job de despliegue:
+
+Nombre del job: deploy_to_staging
+Descripción: Desplegar la aplicación en un entorno de staging para realizar pruebas adicionales.
+Comando: kubectl apply -f deployment.yml
+Ejemplo de configuración de jobs en un archivo de pipeline (YAML)
+A continuación, se muestra un ejemplo de cómo se pueden definir jobs en un archivo de configuración de pipeline usando GitLab CI:
+
+```yaml
+stages:
+  - install
+  - build
+  - test
+  - deploy
+
+# Job para la instalación de dependencias
+install_dependencies:
+  stage: install
+  script:
+    - npm install
+
+# Job para la compilación del proyecto
+build:
+  stage: build
+  script:
+    - npm run build
+
+# Job para ejecutar pruebas unitarias
+unit_tests:
+  stage: test
+  script:
+    - npm test
+  # Dependencia: solo se ejecuta si la compilación fue exitosa
+  needs: ["build"]
+
+# Job para el despliegue en staging
+deploy_to_staging:
+  stage: deploy
+  script:
+    - kubectl apply -f deployment.yml
+  # Dependencia: solo se ejecuta si todas las pruebas han pasado
+  needs: ["unit_tests"]
+```
